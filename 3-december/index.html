@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f1ec">
+  <title>وشاحٌ إلى إيناس | 3 ديسمبر</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap');
+    :root{--paper:#f7f1ec;--ink:#342523;--muted:#806d68;--wine:#8e2635;--rose:#c65a64;--line:#e6d8d0;--gold:#b68d69}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'Amiri',Georgia,serif}
+    .page{min-height:100vh;overflow:hidden;position:relative}
+    .topline{position:absolute;inset:30px 7vw auto;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:500 11px 'DM Sans',sans-serif;letter-spacing:.18em;z-index:2}
+    .topline span:last-child{direction:ltr}
+    .hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:100px 24px 72px;position:relative;isolation:isolate}
+    .hero:before,.hero:after{content:"";position:absolute;width:320px;height:320px;border:1px solid rgba(142,38,53,.08);border-radius:50%;z-index:-1}
+    .hero:after{width:420px;height:420px}
+    .hero-inner{max-width:720px;opacity:0;transform:translateY(20px);animation:arrive 1.2s 2.2s cubic-bezier(.2,.7,.2,1) forwards}
+    .eyebrow{color:var(--wine);font:500 12px 'DM Sans',sans-serif;letter-spacing:.24em;margin:0 0 22px}
+    h1{font-size:clamp(46px,8vw,90px);line-height:1.12;font-weight:400;margin:0;letter-spacing:-.035em}
+    h1 em{font-style:normal;color:var(--wine)}
+    .intro{font-size:clamp(19px,2.6vw,24px);line-height:1.9;color:#705c57;margin:22px auto 30px;max-width:550px}
+    .scroll-cue{display:inline-flex;gap:10px;align-items:center;color:var(--wine);text-decoration:none;font-size:17px;border-bottom:1px solid rgba(142,38,53,.35);padding-bottom:6px;transition:gap .2s}
+    .scroll-cue:hover{gap:16px}
+    .scroll-cue span{font:16px 'DM Sans',sans-serif}
+    .scarf-flight{position:absolute;z-index:5;top:43%;left:0;width:min(880px,125vw);height:auto;pointer-events:none;transform:translateX(-120%) rotate(-7deg);filter:drop-shadow(0 18px 18px rgba(87,24,36,.19));animation:scarf-cross 2.25s cubic-bezier(.45,.05,.55,.95) .35s forwards}
+    .scarf-flight path{fill:url(#silk);stroke:#761c2a;stroke-width:2}
+    .scarf-flight .shine{fill:none;stroke:rgba(255,218,205,.53);stroke-width:5;stroke-linecap:round}
+    .scarf-flight .fringe{fill:none;stroke:#e8b9aa;stroke-width:4;stroke-linecap:round}
+    .ornament{width:36px;height:1px;background:var(--gold);margin:0 auto 27px;position:relative}
+    .ornament:after{content:"✦";position:absolute;inset:-11px 0 auto;text-align:center;color:var(--gold);font-size:14px;background:var(--paper);width:24px;margin:auto}
+    section{padding:110px 24px}
+    .letter{background:#f1e7df;text-align:center}
+    .content{max-width:760px;margin:auto}
+    .section-label{font:500 11px 'DM Sans',sans-serif;letter-spacing:.2em;color:var(--wine);margin:0 0 28px}
+    .letter h2,.poem h2,.promise h2{font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.25;margin:0 0 30px}
+    .letter-copy{font-size:clamp(21px,3vw,27px);line-height:2.05;color:#493633}
+    .letter-copy p{margin:0 0 19px}
+    .letter-copy .signature{color:var(--wine);font-size:1.12em;margin-top:34px}
+    .letter-copy .afterthought{font-size:.9em;color:var(--muted);margin-top:8px}
+    .story{text-align:center;background:#eadbd1}
+    .story p{font-size:clamp(20px,2.8vw,25px);line-height:2;max-width:700px;margin:0 auto;color:#58433e}
+    .story .highlight{color:var(--wine);font-size:clamp(26px,4vw,36px);margin-top:26px}
+    .dreams{text-align:center;background:#f1e7df}
+    .dream-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+    .dream-card{padding:27px 20px;border:1px solid rgba(142,38,53,.16);background:rgba(255,255,255,.25)}
+    .dream-card span{display:block;color:var(--gold);font-size:22px;margin-bottom:12px}
+    .dream-card p{font-size:20px;line-height:1.8;margin:0;color:#58433e}
+    .closing-note{font-size:19px;color:var(--muted);margin:34px auto 0;line-height:1.8}
+    .poem{text-align:center;background:var(--paper)}
+    .poem blockquote{font-size:clamp(25px,4vw,38px);line-height:1.9;margin:20px auto 22px;color:#563934}
+    .poem cite{font-style:normal;color:var(--muted);font-size:18px}
+    .song{text-align:center;background:#eadbd1}
+    .song-note{font-size:20px;color:#705c57;line-height:1.8;margin:0 auto 26px}
+    .song-frame{display:block;width:min(100%,560px);aspect-ratio:16/9;margin:0 auto;border:0;border-radius:4px;box-shadow:0 18px 45px rgba(55,32,28,.12)}
+    .promise{background:#382725;color:#f7eee8;text-align:center;position:relative}
+    .promise .section-label{color:#e5ad9e}
+    .promise p{font-size:clamp(21px,3vw,27px);line-height:2;max-width:680px;margin:0 auto;color:#eadbd3}
+    .promise .last-line{color:#f0b8aa;font-size:clamp(27px,4vw,40px);margin-top:28px}
+    footer{padding:28px 20px;text-align:center;font:12px 'DM Sans',sans-serif;color:var(--muted)}
+    .replay{position:fixed;left:22px;bottom:20px;z-index:10;border:1px solid var(--line);border-radius:50px;background:rgba(247,241,236,.9);color:var(--wine);padding:10px 15px;font:13px 'Amiri',serif;cursor:pointer;backdrop-filter:blur(8px)}
+    .replay:hover{border-color:var(--wine)}
+    @keyframes scarf-cross{0%{transform:translateX(-120%) rotate(-7deg)}48%{transform:translateX(8vw) rotate(4deg)}100%{transform:translateX(125vw) rotate(-5deg)}}
+    @keyframes arrive{to{opacity:1;transform:translateY(0)}}
+    @media(max-width:650px){.dream-grid{grid-template-columns:1fr;max-width:420px;margin-inline:auto}.dream-card{padding:20px}}
+    @media(max-width:600px){.topline{inset:22px 20px auto}.hero{padding-inline:22px}.scarf-flight{top:42%;width:145vw}.hero:after{width:300px;height:300px}.hero:before{width:220px;height:220px}section{padding:82px 23px}.replay{left:12px;bottom:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scarf-flight{animation-duration:.01ms;animation-delay:0s;transform:translateX(125vw)}.hero-inner{animation-delay:0s;animation-duration:.01ms}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline"><span>إلى إيناس، بكلّ الحب</span><span>03 · 12</span></div>
+    <section class="hero" aria-labelledby="title">
+      <svg class="scarf-flight" id="scarf" viewBox="0 0 900 210" aria-hidden="true">
+        <defs><linearGradient id="silk" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#b93e4c"/><stop offset=".48" stop-color="#8e2635"/><stop offset="1" stop-color="#651a2a"/></linearGradient></defs>
+        <path d="M0 75 C100 22 185 140 285 86 S470 33 570 88 S755 138 860 65 L900 99 C790 169 690 113 580 145 S390 183 285 130 S100 72 0 115Z"/>
+        <path class="shine" d="M24 84 C120 43 186 148 291 98 S465 48 567 100 S753 143 874 78"/>
+        <path class="fringe" d="M853 72l29-22m-20 32 36-16m-24 26 39-9m-32 19 38-2m-41 13 35 6m-47 4 30 13"/>
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">الثالث من ديسمبر</p>
+        <h1 id="title">وشاحٌ أحمر،<br><em>وقلبٌ يشتاق إليكِ</em></h1>
+        <p class="intro">قد تفصلنا المسافات، لكنّ بعض الهدايا تعرف الطريق إلى القلب.</p>
+        <a class="scroll-cue" href="#letter">افتحي رسالتي <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="letter" id="letter">
+      <div class="content">
+        <div class="ornament"></div>
+        <p class="section-label">رسالة من بعيد</p>
+        <h2>إلى إيناس</h2>
+        <div class="letter-copy">
+          <p>لو كنتُ قريبًا منكِ اليوم، لوضعتُ هذا الوشاح حول كتفيكِ، وقلتُ لكِ إنّ المسافة لا تُنقص من مكانكِ في قلبي شيئًا.</p>
+          <p>مررنا بأيامٍ صعبة، وأعرف أنّ الطريق لم يكن سهلًا. لكنّي أؤمن أنّنا سنعبرها معًا، خطوةً خطوة، ويدًا بيد… حتى لو كانت يدِي الآن بعيدة.</p>
+          <p>هذا الوشاح حضنٌ صغير أرسله إليكِ، ورسالة تقول: أنا هنا، أشتاق إليكِ، وأختاركِ كلّ يوم.</p>
+          <p>ربّما لا أستطيع أن أكون قربكِ في هذه اللحظة، لكنّ قلبي يعرف طريقه إليكِ. كلّما قرأتُ بيتًا جميلًا، تمنّيت لو أقرأه معكِ؛ وكلّما مرّ يومٌ طويل، تذكّرت أنّ هناك قلبًا أحبّه وينتظرني في آخر الطريق.</p>
+          <p>لا أعدكِ بأنّ كلّ الأيام ستكون سهلة، لكنّي أعدكِ ألّا أتعامل مع الصعب وحدي ما دمنا نستطيع أن نواجهه معًا. أريد أن نصغي لبعضنا، ونتمسّك بما بيننا، ونمنح حبّنا فرصةً ليكبر مهما امتدّت المسافة.</p>
+          <p class="signature">بحبك يا إيناس، أكثر ممّا تصفه الكلمات.</p>
+          <p class="afterthought">وهذا الوشاح؟ اعتبريه حضنًا مؤجّلًا… إلى أن أستطيع أن أقدّمه لكِ بنفسي.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="content">
+        <p class="section-label">حكاية الوشاح</p>
+        <h2>هديةٌ تعبر المسافة</h2>
+        <p>في الثالث من ديسمبر، صار الوشاح الأحمر رمزًا صغيرًا للحبّ: يقدّمه المرء لمن يحبّ. وأنا، وإن لم أستطع أن أضعه حول كتفيكِ الآن، أردتُ أن أصل إليكِ بطريقةٍ أخرى؛ أن أجعل هذه الصفحة وشاحًا من الكلمات، يلتفّ حول قلبكِ ويقول لكِ إنّكِ لستِ بعيدةً عنه.</p>
+        <p class="highlight">منّي إليكِ، عبر كلّ المسافات.</p>
+      </div>
+    </section>
+
+    <section class="poem">
+      <div class="content">
+        <p class="section-label">قال ابن زيدون</p>
+        <blockquote>أضحى التّنائي بديلاً من تدانينا<br>ونابَ عن طيبِ لُقيانا تجافينا</blockquote>
+        <cite>من نونيّة ابن زيدون</cite>
+      </div>
+    </section>
+
+    <section class="song">
+      <div class="content">
+        <p class="section-label">أغنية أهديها إليكِ</p>
+        <h2>«أنا لحبيبي» — فيروز</h2>
+        <p class="song-note">اخترتُ لكِ هذه الأغنية، لأنّ عنوانها وحده يشبه ما أريد قوله لكِ. اضغطي تشغيلًا حين تحبين أن تسمعيها.</p>
+        <iframe class="song-frame" src="https://www.youtube-nocookie.com/embed/oyPvTOIAzFo" title="فيروز — أنا لحبيبي" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="dreams">
+      <div class="content">
+        <p class="section-label">أشياء أتمنّاها لنا</p>
+        <h2>الحياة التي أحلم بها معكِ</h2>
+        <div class="dream-grid">
+          <article class="dream-card"><span>✦</span><p>أيامٌ عاديّة تصبح جميلة، فقط لأنّنا نقضيها معًا.</p></article>
+          <article class="dream-card"><span>✦</span><p>قصائد نقرأها، وضحكات نتقاسمها، وحكايات لا تنتهي.</p></article>
+          <article class="dream-card"><span>✦</span><p>بيتٌ يجمعنا، ومودّةٌ نختارها كلّ صباح من جديد.</p></article>
+        </div>
+        <p class="closing-note">هذه ليست أحلامًا بعيدة عن قلبي؛ إنّها أشياء أتمنّى أن أبنيها معكِ، بهدوءٍ وصبرٍ وحبّ.</p>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="content">
+        <p class="section-label">وعدٌ من القلب</p>
+        <h2>إلى أن يجمعنا الطريق</h2>
+        <p>سأظلّ أؤمن بنا، وبأنّ بعد هذه الأيام الصعبة أيامًا أحنّ وأجمل. أريد أن أكون إلى جانبكِ في كلّ ما يأتي، وأن أبني معكِ بيتًا يكون فيه الحبّ رفيقنا.</p>
+        <p class="last-line">وإن شاء الله، تكونين زوجتي… ونكمل الحكاية سوا.</p>
+      </div>
+    </section>
+    <footer>صُنع بكلّ حبّ، يوم 27 أكتوبر 2026، في النهار اللي رقدتي فيه بكري، نوستي.</footer>
+    <button class="replay" id="replay" type="button" aria-label="أعيدي حركة الوشاح">أعيدي مرور الوشاح ↻</button>
+  </main>
+  <script>
+    const scarf=document.getElementById('scarf');
+    document.getElementById('replay').addEventListener('click',()=>{
+      scarf.style.animation='none';
+      void scarf.offsetWidth;
+      scarf.style.animation='';
+    });
+  </script>
+</body>
+</html>
+
